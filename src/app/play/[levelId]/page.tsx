@@ -55,36 +55,22 @@ export default function PlayPage() {
   if (!level) return <div className="p-20 text-center text-slate-400">Mission Data Not Found</div>;
 
   const verifyPath = (path: string[]) => {
-    if (path.length === 0) return { valid: false, message: "Path is empty." };
-    if (path[0] !== level.data.nodes[0].id) return { valid: false, message: `Path must start at ${level.data.nodes[0].id}.` };
-    
-    // Check if path exists in graph
-    for (let i = 0; i < path.length - 1; i++) {
-      const u = path[i];
-      const v = path[i+1];
-      const hasEdge = level.data.edges.some((e: any) => 
-        (e.source === u && e.target === v) || (e.source === v && e.target === u)
-      );
-      if (!hasEdge) return { valid: false, message: `No direct connection between ${u} and ${v}.` };
-    }
-
     const expected = level.expectedSolution || [];
+    if (path.length === 0) return { valid: false, message: "Path is empty." };
+    if (path[0] !== expected[0]) return { valid: false, message: `Must start at ${expected[0]}.` };
     
-    // Strict match check
-    if (path.length !== expected.length) {
-      if (path[path.length - 1] === expected[expected.length - 1]) {
-        return { valid: false, message: "Goal reached, but the traversal order is incorrect! Check your algorithm logic. 🔄" };
+    // Check if the current clicked path is a perfect prefix of the expected sequence
+    for (let i = 0; i < path.length; i++) {
+      if (path[i] !== expected[i]) {
+        return { valid: false, message: "Incorrect node selected. Follow the algorithm's calculation priority! 🧠" };
       }
-      return { valid: false, message: "Goal node not reached yet." };
     }
 
-    const isCorrect = path.every((val, index) => val === expected[index]);
+    if (path.length === expected.length) {
+      return { valid: true, message: "Target acquired! Mission successful. 🎯" };
+    }
     
-    if (!isCorrect) {
-      return { valid: false, message: "Incorrect traversal sequence. Remember how the algorithm prioritizes nodes! 🧠" };
-    }
-
-    return { valid: true, message: "Target acquired! Mission successful. 🎯" };
+    return { valid: false, message: "Keep going! You are on the right track... ⏱️" };
   };
 
   const handleCheckSolution = (automatedScore?: number) => {
@@ -211,12 +197,12 @@ export default function PlayPage() {
 
       <main className="max-w-7xl mx-auto px-4 py-8 grid grid-cols-1 lg:grid-cols-12 gap-8 min-h-[calc(100vh-8rem)]">
         <div className="lg:col-span-8 flex flex-col gap-6">
-          <div className="flex-1 bg-slate-900/40 rounded-[2.5rem] border border-white/5 relative overflow-y-auto overflow-x-hidden group shadow-2xl min-h-[500px]">
+          <div className="flex-1 glass-panel rounded-[2.5rem] relative overflow-y-auto overflow-x-hidden group shadow-[0_30px_60px_-15px_rgba(0,0,0,0.8)] min-h-[500px]">
             <div className="absolute inset-0 bg-gradient-to-br from-cyan-500/5 via-transparent to-purple-500/5 opacity-50 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
             <div className="pt-8 px-8 z-10 w-full relative space-y-4">
               <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
                 <div>
-                  <h1 className="text-3xl sm:text-4xl font-black tracking-tighter bg-gradient-to-r from-white via-white to-slate-500 bg-clip-text text-transparent">
+                  <h1 className="text-3xl sm:text-4xl font-black tracking-tighter bg-gradient-to-r from-emerald-100 via-white to-cyan-100 bg-clip-text text-transparent drop-shadow-md">
                     {level.title}
                   </h1>
                   <div className="flex items-center gap-3 mt-2">
@@ -245,8 +231,8 @@ export default function PlayPage() {
                 </div>
               )}
 
-              <div className="p-4 bg-slate-950/40 border border-white/5 rounded-2xl">
-                <div className="text-[10px] font-black text-slate-500 uppercase tracking-[0.2em] mb-1">Problem Briefing</div>
+              <div className="p-4 bg-black/30 border border-white/5 rounded-2xl shadow-inner backdrop-blur-sm">
+                <div className="text-[10px] font-black text-cyan-500/80 uppercase tracking-[0.2em] mb-1">Problem Briefing</div>
                 <p className="text-sm text-slate-300 leading-relaxed italic">"{level.intro.description}"</p>
               </div>
             </div>
@@ -311,10 +297,11 @@ export default function PlayPage() {
 
         <div className="lg:col-span-4 flex flex-col gap-6 overflow-hidden">
           <div className="flex-1 overflow-y-auto pr-2 space-y-6">
-            <div className="bg-slate-900/60 rounded-[2rem] p-8 border border-white/5 space-y-8 shadow-xl">
-              <div className="space-y-4 text-center">
-                <div className="inline-block px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-[10px] font-black uppercase tracking-[0.2em]">Objective Active</div>
-                <h2 className="text-2xl font-black tracking-tight">Mission Control</h2>
+            <div className="glass-panel rounded-[2rem] p-8 space-y-8 shadow-[0_20px_40px_-10px_rgba(0,0,0,0.5)]">
+              <div className="space-y-4 text-center relative">
+                <div className="absolute inset-0 bg-cyan-500/20 blur-3xl rounded-full opacity-30"></div>
+                <div className="relative z-10 inline-block px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-[10px] font-black uppercase tracking-[0.2em] drop-shadow-[0_0_8px_rgba(16,185,129,0.8)]">Objective Active</div>
+                <h2 className="relative z-10 text-2xl font-black tracking-tight text-white drop-shadow-md">Mission Control</h2>
               </div>
               <div className="space-y-4">
                 <button

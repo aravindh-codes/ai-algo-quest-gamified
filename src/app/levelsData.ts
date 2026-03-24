@@ -74,16 +74,16 @@ export const bfsLevels: Level[] = [
     },
     data: {
       nodes: [
-        { id: "A", x: 100, y: 100 }, { id: "B", x: 200, y: 100 }, { id: "C", x: 100, y: 200 },
-        { id: "D", x: 200, y: 200 }, { id: "E", x: 300, y: 150 }, { id: "F", x: 300, y: 250 }
+        { id: "A", x: 200, y: 50 }, { id: "B", x: 100, y: 150 }, { id: "C", x: 300, y: 150 },
+        { id: "D", x: 50, y: 250 }, { id: "E", x: 150, y: 250 }, { id: "F", x: 300, y: 250 }
       ],
       edges: [
-        { source: "A", target: "B" }, { source: "A", target: "C" }, { source: "B", target: "D" },
-        { source: "B", target: "E" }, { source: "C", target: "D" }, { source: "D", target: "F" },
-        { source: "E", target: "F" }
+        { source: "A", target: "B" }, { source: "A", target: "C" },
+        { source: "B", target: "D" }, { source: "B", target: "E" },
+        { source: "C", target: "F" }
       ]
     },
-    expectedSolution: ["A", "B", "D", "F"],
+    expectedSolution: ["A", "B", "C", "D", "E", "F"],
     learningOutcomes: ["Shortest path logic"],
     hints: [
       "BFS explores in concentric circles. Check all neighbors at distance 1 first.",
@@ -106,18 +106,18 @@ export const bfsLevels: Level[] = [
     },
     data: {
       nodes: [
-        { id: "A", x: 50, y: 150 }, { id: "B", x: 150, y: 50 }, { id: "C", x: 150, y: 250 },
-        { id: "D", x: 250, y: 50 }, { id: "E", x: 250, y: 150 }, { id: "F", x: 250, y: 250 },
-        { id: "G", x: 350, y: 80 }, { id: "H", x: 350, y: 220 }, { id: "I", x: 450, y: 150 }
+        { id: "A", x: 250, y: 50 }, { id: "B", x: 150, y: 150 }, { id: "C", x: 350, y: 150 },
+        { id: "D", x: 100, y: 250 }, { id: "E", x: 200, y: 250 }, { id: "F", x: 350, y: 250 },
+        { id: "G", x: 50, y: 350 }, { id: "H", x: 150, y: 350 }, { id: "I", x: 350, y: 350 }
       ],
       edges: [
-        { source: "A", target: "B" }, { source: "A", target: "C" }, { source: "B", target: "D" },
-        { source: "B", target: "E" }, { source: "C", target: "E" }, { source: "C", target: "F" },
-        { source: "D", target: "G" }, { source: "E", target: "G" }, { source: "E", target: "H" },
-        { source: "F", target: "H" }, { source: "G", target: "I" }, { source: "H", target: "I" }
+        { source: "A", target: "B" }, { source: "A", target: "C" },
+        { source: "B", target: "D" }, { source: "B", target: "E" },
+        { source: "C", target: "F" }, { source: "D", target: "G" },
+        { source: "D", target: "H" }, { source: "F", target: "I" }
       ]
     },
-    expectedSolution: ["A", "B", "D", "G", "I"],
+    expectedSolution: ["A", "B", "C", "D", "E", "F", "G", "H", "I"],
     learningOutcomes: ["Master larger graph traversal"],
     hints: [
       "There are several ways to reach 'I', but only one is the shortest.",
@@ -144,17 +144,17 @@ export const dfsLevels: Level[] = [
     },
     data: {
       nodes: [
-        { id: "A", x: 100, y: 100 }, { id: "B", x: 200, y: 80 }, { id: "C", x: 300, y: 100 },
-        { id: "D", x: 150, y: 200 }, { id: "E", x: 250, y: 220 }, { id: "F", x: 350, y: 200 },
-        { id: "G", x: 250, y: 320 }
+        { id: "A", x: 200, y: 50 }, { id: "B", x: 100, y: 150 }, { id: "C", x: 50, y: 250 },
+        { id: "D", x: 150, y: 250 }, { id: "E", x: 300, y: 150 }, { id: "F", x: 250, y: 250 },
+        { id: "G", x: 350, y: 250 }
       ],
       edges: [
-        { source: "A", target: "B" }, { source: "A", target: "D" }, { source: "B", target: "C" },
-        { source: "B", target: "E" }, { source: "C", target: "F" }, { source: "D", target: "E" },
-        { source: "E", target: "G" }, { source: "F", target: "G" }
+        { source: "A", target: "B" }, { source: "A", target: "E" },
+        { source: "B", target: "C" }, { source: "B", target: "D" },
+        { source: "E", target: "F" }, { source: "E", target: "G" }
       ]
     },
-    expectedSolution: ["A", "B", "C", "F", "G"],
+    expectedSolution: ["A", "B", "C", "D", "E", "F", "G"],
     learningOutcomes: ["Master depth-first logic"],
     hints: [
       "DFS follows one path as far as it can go. Try the alphabetically first neighbor.",
@@ -177,19 +177,20 @@ export const dfsLevels: Level[] = [
     },
     data: {
       nodes: [
-        { id: "A", x: 50, y: 150 }, { id: "B", x: 150, y: 50 }, { id: "C", x: 150, y: 150 }, 
-        { id: "D", x: 150, y: 250 }, { id: "E", x: 250, y: 50 }, { id: "F", x: 250, y: 150 },
-        { id: "G", x: 250, y: 250 }, { id: "H", x: 350, y: 100 }, { id: "I", x: 350, y: 200 },
-        { id: "J", x: 450, y: 150 }
+        { id: "A", x: 250, y: 50 }, { id: "B", x: 150, y: 150 }, { id: "C", x: 350, y: 150 }, 
+        { id: "D", x: 100, y: 250 }, { id: "E", x: 200, y: 250 }, { id: "F", x: 300, y: 250 },
+        { id: "G", x: 400, y: 250 }, { id: "H", x: 50, y: 350 }, { id: "I", x: 150, y: 350 },
+        { id: "J", x: 300, y: 350 }
       ],
       edges: [
-        { source: "A", target: "B" }, { source: "A", target: "C" }, { source: "A", target: "D" },
-        { source: "B", target: "E" }, { source: "C", target: "F" }, { source: "D", target: "G" },
-        { source: "E", target: "H" }, { source: "F", target: "H" }, { source: "F", target: "I" },
-        { source: "G", target: "I" }, { source: "H", target: "J" }, { source: "I", target: "J" }
+        { source: "A", target: "B" }, { source: "A", target: "C" },
+        { source: "B", target: "D" }, { source: "B", target: "E" },
+        { source: "D", target: "H" }, { source: "D", target: "I" },
+        { source: "C", target: "F" }, { source: "C", target: "G" },
+        { source: "F", target: "J" }
       ]
     },
-    expectedSolution: ["A", "D", "G", "I", "J"],
+    expectedSolution: ["A", "B", "D", "H", "I", "E", "C", "F", "J", "G"],
     learningOutcomes: ["Handle complex backtracking"],
     hints: [
       "Node 'C' and 'F' seem like an easy path, but they might lead to a longer route.",
@@ -216,16 +217,14 @@ export const astarLevels: Level[] = [
     },
     data: {
       nodes: [
-        { id: "A", x: 50, y: 50, weight: 0 }, { id: "B", x: 150, y: 50, weight: 1 },
-        { id: "C", x: 250, y: 50, weight: 2 }, { id: "D", x: 100, y: 150, weight: 1 },
-        { id: "E", x: 200, y: 150, weight: 2 }, { id: "F", x: 300, y: 250, weight: 3 }
+        { id: "A", x: 200, y: 50, weight: 0 }, { id: "B", x: 100, y: 150, weight: 1 },
+        { id: "C", x: 300, y: 150, weight: 3 }, { id: "D", x: 50, y: 250, weight: 2 },
+        { id: "E", x: 150, y: 250, weight: 1 }, { id: "F", x: 150, y: 350, weight: 2 }
       ],
       edges: [
-        { source: "A", target: "B", weight: 1 }, { source: "A", target: "D", weight: 2 },
-        { source: "B", target: "C", weight: 1 }, { source: "B", target: "D", weight: 1 },
-        { source: "B", target: "E", weight: 2 }, { source: "C", target: "E", weight: 1 },
-        { source: "D", target: "E", weight: 1 }, { source: "E", target: "F", weight: 2 },
-        { source: "C", target: "F", weight: 3 }
+        { source: "A", target: "B", weight: 1 }, { source: "A", target: "C", weight: 3 },
+        { source: "B", target: "D", weight: 2 }, { source: "B", target: "E", weight: 1 },
+        { source: "E", target: "F", weight: 2 }
       ]
     },
     expectedSolution: ["A", "B", "E", "F"],
@@ -251,19 +250,18 @@ export const astarLevels: Level[] = [
     },
     data: {
       nodes: [
-        { id: "A", x: 50, y: 150, weight: 0 }, { id: "B", x: 150, y: 50, weight: 2 },
-        { id: "C", x: 150, y: 250, weight: 1 }, { id: "D", x: 250, y: 50, weight: 4 },
-        { id: "E", x: 250, y: 250, weight: 1 }, { id: "F", x: 350, y: 150, weight: 2 },
-        { id: "G", x: 450, y: 150, weight: 3 }
+        { id: "A", x: 200, y: 50, weight: 0 }, { id: "B", x: 100, y: 150, weight: 2 },
+        { id: "C", x: 300, y: 150, weight: 1 }, { id: "D", x: 50, y: 250, weight: 3 },
+        { id: "E", x: 150, y: 250, weight: 1 }, { id: "F", x: 300, y: 250, weight: 2 },
+        { id: "G", x: 300, y: 350, weight: 1 }
       ],
       edges: [
-        { source: "A", target: "B", weight: 3 }, { source: "A", target: "C", weight: 1 },
-        { source: "B", target: "D", weight: 2 }, { source: "C", target: "E", weight: 1 },
-        { source: "D", target: "F", weight: 1 }, { source: "E", target: "F", weight: 2 },
-        { source: "F", target: "G", weight: 2 }
+        { source: "A", target: "B", weight: 2 }, { source: "A", target: "C", weight: 1 },
+        { source: "B", target: "D", weight: 3 }, { source: "B", target: "E", weight: 1 },
+        { source: "C", target: "F", weight: 2 }, { source: "F", target: "G", weight: 1 }
       ]
     },
-    expectedSolution: ["A", "C", "E", "F", "G"],
+    expectedSolution: ["A", "C", "F", "G"],
     learningOutcomes: ["Distance-based optimization"],
     hints: [
       "The 'Mountain Pass' via Node 'B' is expensive. Is there a lower-cost valley?",

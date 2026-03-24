@@ -7,6 +7,18 @@ html, body, #__next {
 }
 
 body {
-  @apply bg-slate-900 text-slate-100;
+  @apply text-slate-100;
   font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background-color: #020617; /* Very deep slate */
+  background-image: 
+    radial-gradient(ellipse at top right, rgba(16, 185, 129, 0.08), transparent 40%),
+    radial-gradient(ellipse at bottom left, rgba(139, 92, 246, 0.08), transparent 40%),
+    radial-gradient(circle at center, rgba(6, 182, 212, 0.04), transparent 60%);
+  background-attachment: fixed;
+}
+
+@layer components {
+  .glass-panel {
+    @apply bg-white/[0.02] backdrop-blur-2xl border border-white/10 shadow-[0_8px_32px_0_rgba(0,0,0,0.5)];
+  }
 }
